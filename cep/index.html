@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+
+    <title>Fetch Javascript - CEP</title>
+</head>
+
+<body>
+
+
+    <main class="container">
+
+        <h1 class="h1">CEP</h1>
+
+
+        <div class="row">
+            <div class="col-10">
+                <input class="form-control" min="0" type="number" id="inputCEP">
+            </div>
+            <div class="col-2">
+                <button class="btn btn-primary" id="btnBuscarCEP"><svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-search"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M10 10m-7 0a7 7 0 1 0 14 0a7 7 0 1 0 -14 0" /><path d="M21 21l-6 -6" /></svg></button>
+            </div>
+        </div>
+
+        <div class="row mt-3">
+            <div class="col-10">
+                <input type="text" class="form-control" readonly id="cepRetorno">
+            </div>
+            <div class="col-2">
+                <button class="btn btn-warning" id="btnCopy">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"
+                        viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                        stroke-linejoin="round" class="icon icon-tabler icons-tabler-outline icon-tabler-copy">
+                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+                        <path
+                            d="M7 7m0 2.667a2.667 2.667 0 0 1 2.667 -2.667h8.666a2.667 2.667 0 0 1 2.667 2.667v8.666a2.667 2.667 0 0 1 -2.667 2.667h-8.666a2.667 2.667 0 0 1 -2.667 -2.667z" />
+                        <path
+                            d="M4.012 16.737a2.005 2.005 0 0 1 -1.012 -1.737v-10c0 -1.1 .9 -2 2 -2h10c.75 0 1.158 .385 1.5 1" />
+                    </svg></button>
+            </div>
+        </div>
+
+        <div class="row mt-2">
+            <div class="col-auto">
+                <button class="btn btn-danger">
+                    <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-trash"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M4 7l16 0" /><path d="M10 11l0 6" /><path d="M14 11l0 6" /><path d="M5 7l1 12a2 2 0 0 0 2 2h8a2 2 0 0 0 2 -2l1 -12" /><path d="M9 7v-3a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v3" /></svg>
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+
+
+
+        const buttonSearchCEP = document.getElementById("btnBuscarCEP")
+        const buttonCopy = document.getElementById("btnCopy")
+
+        const inputSearchCEP = document.getElementById("inputCEP")
+        const inputReturnCEP = document.getElementById("cepRetorno")
+
+        let cep = inputSearchCEP.value
+
+        buttonSearchCEP.addEventListener("click", () => {
+            cep = inputSearchCEP.value
+            fetch(`https://viacep.com.br/ws/${cep}/json/`)
+                .then(response => response.json())
+                .then(json => {
+                    let cepReturn = JSON.stringify(json, null, 2);
+                    console.log(`%cOK: ${cep}`, "font-size: 16px; color: green;")
+                    console.log(json)
+                    console.table(json)
+
+                    inputReturnCEP.value = `${json["uf"]} - ${json["localidade"]}`
+
+                    console.log(`${json["uf"]} - ${json["localidade"]}`)
+                })
+                .catch(error = () => {
+                    inputReturnCEP.value = ``
+                    console.error(`%cErro ao carregar os dados: ${cep}`, "font-size: 16px; color: red;")
+            });
+        })
+
+        buttonCopy.addEventListener("click", ()=>{
+            inputReturnCEP.select()
+            navigator.clipboard.writeText(inputReturnCEP.value)
+            console.log(`%cCopiado: ${inputReturnCEP.value}`, "color: #ff1f8a;")
+        })
+
+
+
+    </script>
+
+
+</body>
+
+</html>

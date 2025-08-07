@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <!-- Required meta tags -->
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link rel="stylesheet" href="../css/bootstrap.min.css">
+
+    <title>Fetch Javascript - Todos</title>
+  </head>
+  <body>
+
+
+    <main class="container">
+      <h1 class="h1">Fetch - Todos</h1>
+      
+      <textarea class="form-control" style="height: 800px" name="todos" id="todos">
+
+      </textarea>
+
+
+    </main>
+
+    <script src="../js/bootstrap.bundle.min.js"></script>
+
+
+    <script>
+      const textareaTodos = document.querySelector("textarea#todos");
+
+      fetch('https://jsonplaceholder.typicode.com/todos')
+        .then(response => response.json())
+        .then(json => {
+          textareaTodos.value = JSON.stringify(json, null, 2);
+        })
+        .catch(error => console.error('Erro ao carregar os dados:', error));
+    </script>
+
+
+  </body>
+</html>
